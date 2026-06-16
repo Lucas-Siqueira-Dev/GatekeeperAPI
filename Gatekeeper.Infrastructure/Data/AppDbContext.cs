@@ -1,7 +1,7 @@
 ﻿namespace Gatekeeper.Infrastructure.Data;
 
 using Microsoft.EntityFrameworkCore;
-using Gatekeeper.Domain.Entities;
+using Domain.Entities;
 using System.Reflection;
 
 public class AppDbContext : DbContext

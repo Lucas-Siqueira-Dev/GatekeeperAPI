@@ -1,0 +1,17 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: gatekeeper_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin # Senha simples para ambiente local
+      POSTGRES_DB: GatekeeperDb
+    ports:
+      - "5433:5432" # Expõe a porta padrão
+    volumes:
+      # Garante que os dados não sejam perdidos se o container for desligado
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
