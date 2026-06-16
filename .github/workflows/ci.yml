@@ -1,0 +1,30 @@
+﻿name: .NET Continuous Integration
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Passo 1: Baixa o código do repositório para a máquina virtual
+      - name: Checkout do código
+        uses: actions/checkout@v4
+      
+      # Passo 2: Instala o SDK do .NET 8 na máquina virtual
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      
+      # Passo 3: Baixa as dependências (pacotes NuGet do PostgreSQL, etc)
+      - name: Restore dependencies
+        run: dotnet restore
+      
+      # Passo 4: Tenta compilar o código.
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
