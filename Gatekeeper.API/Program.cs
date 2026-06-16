@@ -12,6 +12,8 @@ builder.Services.AddScoped<ITextClassifier, MockTextClassifier>();
 // 2. Registra o Filtro para que o ASP.NET consiga injetar o ITextClassifier dentro dele
 builder.Services.AddScoped<ContentModerationFilter>();
 
+builder.Services.AddScoped<Gatekeeper.Infrastructure.Repositories.CommentRepository>();
+
 // Configura o DbContext utilizando o provedor do PostgreSQL e a conversão para snake_case
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
