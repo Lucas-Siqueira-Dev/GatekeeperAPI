@@ -16,7 +16,7 @@ public class GatekeeperApiClient(HttpClient httpClient) : IGatekeeperApiClient
         );
 
         // Define a URL da API local
-        string apiUrl = "http://localhost:5000/api/comments";
+        string apiUrl = "http://localhost:5255/api/comments";
 
         // O Disparo: Envia o POST com o DTO serializado em JSON.
         var response = await httpClient.PostAsJsonAsync(apiUrl, requestPayload);
